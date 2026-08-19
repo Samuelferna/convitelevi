@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Sorrisos - 1 Aninho do Levi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Delius&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Elementos Flutuantes da Identidade Visual -->
+    <div class="floating-elements-container">
+        <img src="assets/ELEMENTO.png" class="floating el-1" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO (2).png" class="floating el-2" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO (3).png" class="floating el-3" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO (4).png" class="floating el-4" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO.png" class="floating el-5" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO (2).png" class="floating el-6" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO (3).png" class="floating el-7" alt="" onerror="this.style.display='none'">
+        <img src="assets/ELEMENTO (4).png" class="floating el-8" alt="" onerror="this.style.display='none'">
+    </div>
+
+    <header class="hero">
+        <div
+            style="width: 100%; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; z-index: 2;">
+            <div style="position: relative; text-align: center;">
+                <img src="assets/ELEMENTO (5).png" class="jesus-static" alt="Jesus" onerror="this.style.display='none'">
+            </div>
+            <div class="hero-content glass-panel">
+                <img src="assets/LOGOTIPO.png" alt="365 Sorrisos - 1 Aninho do Levi" class="main-logo"
+                    onerror="this.src=''; this.alt='Logotipo (Erro ao carregar)'">
+                <div class="levi-photo-container">
+                    <img src="assets/FOTO LEVI.jpg" alt="Levi" class="levi-photo">
+                </div>
+                <h2 class="subtitle">Venha celebrar comigo <br> meus <strong>365 sorrisos!</strong></h2>
+                <div class="event-details">
+                    <p><strong>Data:</strong> 10 de Outubro <br> <strong>Horário:</strong> 15h</p>
+                    <p><strong>Local:</strong> Salão de Festas Alegria</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#rsvp" class="btn btn-primary">Confirmar Presença</a>
+                    <a href="#presentes" class="btn btn-secondary">Lista de Presentes</a>
+                </div>
+            </div>
+    </header>
+
+    <main>
+        <section id="rsvp" class="section rsvp-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Confirme sua Presença</h2>
+                </div>
+                <div style="position: relative; max-width: 600px; margin: 0 auto; text-align: center;">
+                    <img src="assets/ELEMENTO (5).png" class="jesus-static" alt="Jesus"
+                        onerror="this.style.display='none'">
+                </div>
+                <form id="rsvp-form" class="form glass-panel">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(XX) XXXXX-XXXX">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adultos">Adultos</label>
+                            <input type="number" id="adultos" name="adultos" min="1" required value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="criancas">Crianças</label>
+                            <input type="number" id="criancas" name="criancas" min="0" required value="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Enviar Confirmação</button>
+                    <p id="rsvp-message" class="message hidden"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="presentes" class="section presentes-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Lista de Presentes</h2>
+                    <p class="section-desc glass-panel">Nossa lista é uma sugestão para presentear o Levi. Sinta-se à
+                        vontade!</p>
+                </div>
+
+                <div id="loading-presentes" class="loading glass-panel">Carregando presentes...</div>
+
+                <div id="presentes-grid" class="presentes-grid">
+                    <!-- Cards de presentes serão renderizados aqui pelo JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para Reserva de Presente -->
+    <div id="reserva-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h3>Reservar Presente</h3>
+            <p id="presente-nome-modal" class="highlight-text"></p>
+            <form id="reserva-form" class="form">
+                <input type="hidden" id="presente-id">
+                <div class="form-group">
+                    <label for="reserva-nome">Seu Nome</label>
+                    <input type="text" id="reserva-nome" required placeholder="Para sabermos quem vai dar :)">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Confirmar Reserva</button>
+                <p id="reserva-message" class="message hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <img src="assets/MONOGRAMA.png" alt="Monograma Levi" class="footer-logo" onerror="this.style.display='none'">
+        <p>Feito com muito amor para o Levi ❤️</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

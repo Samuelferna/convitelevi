@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - 365 Sorrisos</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { background-color: var(--light-gray); }
+        .admin-container {
+            max-width: 600px;
+            margin: 5rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border: 2px dashed #ccc;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        #login-section, #admin-section {
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- Login Section -->
+        <div id="login-section">
+            <h2>Acesso Restrito</h2>
+            <form id="login-form" class="form" style="box-shadow:none; padding:0;">
+                <div class="form-group">
+                    <label for="password">Senha de Acesso</label>
+                    <input type="password" id="password" required placeholder="Digite a senha">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+                <p id="login-error" class="message error hidden">Senha incorreta.</p>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard Section -->
+        <div id="admin-section" class="hidden">
+            <h2>Cadastrar Presente</h2>
+            <p style="text-align:center; margin-bottom: 2rem;">Adicione novos itens à lista de presentes do Levi.</p>
+            
+            <form id="add-gift-form" class="form" style="box-shadow:none; padding:0;">
+                <div class="form-group">
+                    <label for="gift-name">Nome do Presente</label>
+                    <input type="text" id="gift-name" required placeholder="Ex: Carrinho de Controle Remoto">
+                </div>
+                <div class="form-group">
+                    <label for="gift-link">Link da Loja</label>
+                    <input type="url" id="gift-link" required placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="gift-image">Foto do Presente</label>
+                    <input type="file" id="gift-image" accept="image/*" required>
+                </div>
+                
+                <img id="image-preview" class="image-preview" alt="Preview da Imagem">
+                
+                <button type="submit" id="submit-btn" class="btn btn-secondary btn-block">Salvar Presente no Drive</button>
+                <p id="admin-message" class="message hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
