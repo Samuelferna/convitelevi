@@ -37,8 +37,13 @@
                 </div>
                 <h2 class="subtitle">Venha celebrar comigo <br> meus <strong>365 sorrisos!</strong></h2>
                 <div class="event-details">
-                    <p><strong>Data:</strong> 10 de Outubro <br> <strong>Horário:</strong> 15h</p>
-                    <p><strong>Local:</strong> Salão de Festas Alegria</p>
+                    <p><strong>Data:</strong> 19 de setembro <br> <strong>Horário:</strong> 18:00hs</p>
+                    <p style="margin-bottom: 0;"><strong>Local:</strong> <a
+                            href="https://www.google.com/maps/search/?api=1&query=R.+Vasco+de+Ataíde,+193,+Bom+Retiro,+Ipatinga+-+MG,+35160-243"
+                            target="_blank" rel="noopener noreferrer"
+                            style="color: inherit; text-decoration: underline;">Festa Bela Espaço Kids</a></p>
+                    <p style="font-size: 0.85em; font-weight: normal; margin-top: 5px; opacity: 0.9; line-height: 1.4;">
+                        R. Vasco de Ataíde, 193 - Bom Retiro<br>Ipatinga - MG, 35160-243</p>
                 </div>
                 <div class="hero-buttons">
                     <a href="#rsvp" class="btn btn-primary">Confirmar Presença</a>
@@ -76,7 +81,23 @@
                             <input type="number" id="criancas" name="criancas" min="0" required value="0">
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Enviar Confirmação</button>
+                    <p
+                        style="font-size: 0.8em; opacity: 0.8; text-align: left; margin-top: -10px; margin-bottom: 15px;">
+                        * Crianças até 5 anos. Acima dessa idade, considere como adulto.</p>
+
+                    <div id="nomes-adultos-container" class="form-group" style="display: none; text-align: left;"></div>
+                    <div id="nomes-criancas-container" class="form-group" style="display: none; text-align: left;">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-confirmar">Enviar
+                        Confirmação</button>
+
+                    <div id="rsvp-progress" class="hidden"
+                        style="width: 100%; background: rgba(255,255,255,0.5); height: 8px; border-radius: 4px; margin-top: 15px; overflow: hidden;">
+                        <div id="rsvp-progress-bar"
+                            style="width: 0%; height: 100%; background: #e1c070; transition: width 0.4s ease;"></div>
+                    </div>
+
                     <p id="rsvp-message" class="message hidden"></p>
                 </form>
             </div>
@@ -85,7 +106,7 @@
         <section id="presentes" class="section presentes-section">
             <div class="container">
                 <div class="section-header">
-                    <h2>Lista de Presentes</h2>
+                    <h2>Sugestão de presentes</h2>
                     <p class="section-desc glass-panel">Nossa lista é uma sugestão para presentear o Levi. Sinta-se à
                         vontade!</p>
                 </div>
@@ -118,11 +139,13 @@
     </div>
 
     <footer>
-        <img src="assets/MONOGRAMA.png" alt="Monograma Levi" class="footer-logo" onerror="this.style.display='none'">
+        <a href="admin.html">
+            <img src="assets/MONOGRAMA.png" alt="Monograma Levi" class="footer-logo" onerror="this.style.display='none'">
+        </a>
         <p>Feito com muito amor para o Levi ❤️</p>
     </footer>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=10"></script>
 </body>
 
 </html>

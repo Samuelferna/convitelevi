@@ -12,7 +12,7 @@ function setup() {
   
   if (!doc.getSheetByName("RSVP")) {
     const sheet = doc.insertSheet("RSVP");
-    sheet.appendRow(["Timestamp", "Nome", "WhatsApp", "Adultos", "Crianças"]);
+    sheet.appendRow(["Timestamp", "Nome", "WhatsApp", "Adultos", "Crianças", "Nomes Adultos Extras", "Nomes Crianças"]);
   }
   
   if (!doc.getSheetByName("Presentes")) {
@@ -27,29 +27,41 @@ function doOptions(e) {
 
 function doGet(e) {
   const doc = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = doc.getSheetByName('Presentes');
+  const presentesSheet = doc.getSheetByName('Presentes');
+  const rsvpSheet = doc.getSheetByName('RSVP');
   
-  if (!sheet) {
-    return respondJSON({ error: "Aba 'Presentes' não encontrada." }, 404);
+  const presentesData = [];
+  if (presentesSheet) {
+    const rows = presentesSheet.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      presentesData.push({
+        id: rows[i][0],
+        nome: rows[i][1],
+        link: rows[i][2],
+        imagem: rows[i][3],
+        status: rows[i][4], // 'Disponível' ou 'Reservado'
+        reservadoPor: rows[i][5]
+      });
+    }
   }
 
-  const rows = sheet.getDataRange().getValues();
-  const data = [];
-  
-  // O primeiro índice é o cabeçalho
-  for (let i = 1; i < rows.length; i++) {
-    const row = rows[i];
-    data.push({
-      id: row[0],
-      nome: row[1],
-      link: row[2],
-      imagem: row[3],
-      status: row[4], // 'Disponível' ou 'Reservado'
-      reservadoPor: row[5]
-    });
+  const rsvpData = [];
+  if (rsvpSheet) {
+    const rows = rsvpSheet.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      rsvpData.push({
+        timestamp: rows[i][0],
+        nome: rows[i][1],
+        whatsapp: rows[i][2],
+        adultos: rows[i][3],
+        criancas: rows[i][4],
+        nomesAdultos: rows[i][5],
+        nomesCriancas: rows[i][6]
+      });
+    }
   }
 
-  return respondJSON({ success: true, presentes: data });
+  return respondJSON({ success: true, presentes: presentesData, rsvps: rsvpData });
 }
 
 function doPost(e) {
@@ -67,6 +79,8 @@ function doPost(e) {
       return handleReserveGift(payload.data);
     } else if (action === 'add_gift') {
       return handleAddGift(payload.data);
+    } else if (action === 'delete_gift') {
+      return handleDeleteGift(payload.data);
     } else {
       return respondJSON({ error: "Action not found" }, 400);
     }
@@ -78,7 +92,10 @@ function doPost(e) {
 function handleRSVP(data) {
   const doc = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = doc.getSheetByName('RSVP');
-  if(!sheet) sheet = doc.insertSheet('RSVP');
+  if(!sheet) {
+    sheet = doc.insertSheet('RSVP');
+    sheet.appendRow(["Timestamp", "Nome", "WhatsApp", "Adultos", "Crianças", "Nomes Adultos Extras", "Nomes Crianças"]);
+  }
   
   const timestamp = new Date();
   sheet.appendRow([
@@ -86,7 +103,9 @@ function handleRSVP(data) {
     data.nome,
     data.whatsapp,
     data.adultos,
-    data.criancas
+    data.criancas,
+    data.nomesAdultos || "",
+    data.nomesCriancas || ""
   ]);
   
   return respondJSON({ success: true, message: 'RSVP salvo com sucesso' });
@@ -117,6 +136,29 @@ function handleReserveGift(data) {
   sheet.getRange(targetRowIndex, 6).setValue(data.nome);
   
   return respondJSON({ success: true, message: 'Presente reservado com sucesso' });
+}
+
+function handleDeleteGift(data) {
+  const doc = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = doc.getSheetByName('Presentes');
+  
+  if (!sheet) return respondJSON({ error: "Aba 'Presentes' não encontrada" }, 404);
+  
+  const rows = sheet.getDataRange().getValues();
+  let targetRowIndex = -1;
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]) === String(data.id)) {
+      targetRowIndex = i + 1;
+      break;
+    }
+  }
+  
+  if (targetRowIndex !== -1) {
+    sheet.deleteRow(targetRowIndex);
+    return respondJSON({ success: true, message: 'Presente removido com sucesso' });
+  } else {
+    return respondJSON({ error: "Presente não encontrado" }, 404);
+  }
 }
 
 function handleAddGift(data) {
